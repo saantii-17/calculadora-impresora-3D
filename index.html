@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de precios 3D</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <!-- jsPDF para generar el PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔢 Calculadora de precios 3D</h1>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <h2>📋 Datos de la impresión</h2>
+
+                <div class="form-group">
+                    <label for="pieza">Nombre de la pieza</label>
+                    <input type="text" id="pieza">
+                </div>
+
+                <div class="row">
+
+                    <div class="form-group">
+                        <label for="material">Tipo de material</label>
+                        <select id="material">
+                            <option value="PLA">PLA</option>
+                            <option value="PETG">PETG</option>
+                            <option value="ABS">ABS</option>
+                            <option value="TPU">TPU</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="peso">Material utilizado (gr)</label>
+                        <input type="number" id="peso" value="0" min="0" step="0.1">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="precioKg">Precio del material (€/kg)</label>
+                    <input type="number" id="precioKg" value="14" min="0" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label for="horas">Tiempo de impresión (horas)</label>
+                    <input type="number" id="horas" value="0" min="0" step="0.01">
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="potencia">Consumo de impresora (W)</label>
+                        <input type="number" id="potencia" value="150" min="0" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="precioKwh">Precio electricidad (€/kWh)</label>
+                        <input type="number" id="precioKwh" value="0.20" min="0" step="0.001">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="costeHoraMaquina">
+                        Coste de uso de la impresora (€/hora)
+                    </label>
+                    <input type="number" id="costeHoraMaquina" value="1" min="0" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label for="manoObra">Mano de obra (€)</label>
+                    <input type="number" id="manoObra" value="0" min="0" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label for="otros">Otros costes añadidos (€)</label>
+                    <input type="number" id="otros" value="0" min="0" step="0.01">
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label for="margen">Margen de beneficio: <span id="beneficio">30%</span></label>
+                        <input type="range" id="margen" value="10" min="0" max="200" step="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="iva">IVA (%)</label>
+                        <input type="number" id="iva" value="21" min="0" step="0.1">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Cifra de redondeo del precio final</label>
+                    <select id="redondeo">
+                        <option value="0">Sin redondeo</option>
+                        <option value="0.05">0,05 €</option>
+                        <option value="0.10">0,10 €</option>
+                        <option value="0.50">0,50 €</option>
+                        <option value="1">1,00 €</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📊 Resultado</h2>
+
+                <div class="result">
+
+                    <div class="result-line">
+                        <span class="result-label">Material</span>
+                        <span class="result-value" id="resultadoMaterial">
+                            0,00 €
+                        </span>
+                    </div>
+
+                    <div class="result-line">
+                        <span class="result-label">Electricidad</span>
+                        <span class="result-value" id="resultadoElectricidad">
+                            0,00 €
+                        </span>
+                    </div>
+
+                    <div class="result-line">
+                        <span class="result-label">Uso de impresora</span>
+                        <span class="result-value" id="resultadoMaquina">
+                            0,00 €
+                        </span>
+                    </div>
+
+                    <div class="result-line">
+                        <span class="result-label">Mano de obra</span>
+                        <span class="result-value" id="resultadoManoObra">
+                            0,00 €
+                        </span>
+                    </div>
+
+                    <div class="result-line">
+                        <span class="result-label">Otros costes</span>
+                        <span class="result-value" id="resultadoOtros">
+                            0,00 €
+                        </span>
+                    </div>
+
+                    <div class="result-line">
+                        <span class="result-label">
+                            <strong>Coste total</strong>
+                        </span>
+
+                        <span class="result-value" id="resultadoCoste">
+                            0,00 €
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="result">
+
+                    <div class="result-line">
+                        <span class="result-label">
+                            Beneficio
+                        </span>
+
+                        <span class="result-value profit" id="resultadoBeneficio">
+                            0,00 €
+                        </span>
+                    </div>
+
+                    <div class="result-line">
+                        <span class="result-label">
+                            Precio venta sin IVA
+                        </span>
+
+                        <span class="result-value" id="resultadoSinIVA">
+                            0,00 €
+                        </span>
+                    </div>
+
+                    <div class="result-line">
+                        <span class="result-label">
+                            IVA
+                        </span>
+
+                        <span class="result-value" id="resultadoIVA">
+                            0,00 €
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="total-box">
+                    <small>PRECIO FINAL DE VENTA</small>
+                    <div class="total-price" id="resultadoFinal">
+                        0,00 €
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn-primary" onclick="generarTicket()">🧾 Generar ticket</button>
+                </div>
+
+                <div id="ticketContainer" class="ticket-container">
+                    <div id="ticket" class="ticket">
+
+                        <div class="ticket-header">
+                            <h2></h2>
+                            <p id="ticketFecha"></p>
+                        </div>
+
+                        <div class="ticket-separator"></div>
+
+                        <div class="ticket-row">
+                            <span>Material</span>
+                            <span id="ticketMaterial">-</span>
+                        </div>
+
+                        <div class="ticket-row">
+                            <span>Peso</span>
+                            <span id="ticketPeso">0 g</span>
+                        </div>
+
+                        <div class="ticket-row">
+                            <span>Tiempo impresión</span>
+                            <span id="ticketHoras">0 h</span>
+                        </div>
+
+                        <div class="ticket-separator"></div>
+
+                        <div class="ticket-row">
+                            <span>Material</span>
+                            <span id="ticketCosteMaterial">0,00 €</span>
+                        </div>
+
+                        <div class="ticket-row">
+                            <span>Electricidad</span>
+                            <span id="ticketCosteElectricidad">0,00 €</span>
+                        </div>
+
+                        <div class="ticket-row">
+                            <span>Uso impresora</span>
+                            <span id="ticketCosteMaquina">0,00 €</span>
+                        </div>
+
+                        <div class="ticket-row">
+                            <span>Mano de obra</span>
+                            <span id="ticketCosteManoObra">0,00 €</span>
+                        </div>
+
+                        <div class="ticket-row">
+                            <span>Otros costes</span>
+                            <span id="ticketCosteOtros">0,00 €</span>
+                        </div>
+
+                        <div class="ticket-separator"></div>
+
+                        <div class="ticket-row">
+                            <span>Coste producción</span>
+                            <span id="ticketCosteTotal">0,00 €</span>
+                        </div>
+
+                        <div class="ticket-row">
+                            <span>Beneficio</span>
+                            <span id="ticketBeneficio">0,00 €</span>
+                        </div>
+
+                        <div class="ticket-row">
+                            <span>IVA</span>
+                            <span id="ticketIVA">0,00 €</span>
+                        </div>
+
+                        <div class="ticket-separator"></div>
+
+                        <div class="ticket-row ticket-total">
+                            <span>TOTAL</span>
+                            <span id="ticketTotal">0,00 €</span>
+                        </div>
+
+                    </div>
+
+                    <div class="buttons no-print">
+                        <button class="btn-primary"onclick="descargarPDF()">📄 Descargar PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

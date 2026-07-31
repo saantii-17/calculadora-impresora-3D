@@ -1,0 +1,285 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --background: #111827;
+    --card: #181e2c;
+    --text: #f3f4f6;
+    --border: #073985;
+    --success: #16a34a;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 20px;
+    padding-bottom: 12px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background: var(--background);
+    color: var(--text);
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-group:has(#margen) label span{
+    padding: 4px;
+    border-radius: 2px;
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.result {
+    background: var(--background);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.result .result-line:nth-child(odd){
+    padding: 8px;
+    border-radius: 4px;
+    background-color: var(--card);
+}
+
+.result-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+}
+
+.result-line:last-child {
+    border-bottom: none;
+}
+
+.result-label {
+    color: var(--text);
+}
+
+.result-value {
+    font-weight: bold;
+}
+
+.total-box {
+    margin-top: 20px;
+    background: var(--primary);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.total-box small {
+    display: block;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.total-price {
+    font-size: 38px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+.profit {
+    color: var(--success);
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    flex: 1;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.ticket-container {
+    margin-top: 25px;
+    display: none;
+}
+
+.ticket {
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+    background: var(--background);
+    padding: 25px;
+    border: 1px solid #ddd;
+    font-family: "Courier New", monospace;
+}
+
+.ticket-header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.ticket-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.ticket-header p {
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+.ticket-separator {
+    border-top: 1px dashed #888;
+    margin: 12px 0;
+}
+
+.ticket-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 7px 0;
+    font-size: 13px;
+}
+
+.ticket-row span:first-child {
+    flex: 1;
+}
+
+.ticket-row span:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.ticket-total {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.checkbox-container input {
+    width: auto;
+}
+
+@media (max-width: 800px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #ticket,
+    #ticket * {
+        visibility: visible;
+    }
+
+    #ticket {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
