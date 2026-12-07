@@ -451,3 +451,12 @@ document.querySelectorAll("input, select").forEach(elemento => {
 
 /* Primer cálculo al cargar */
 calcular();
+
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Service Worker registrado"))
+      .catch(error => console.error("Error:", error));
+  });
+}
